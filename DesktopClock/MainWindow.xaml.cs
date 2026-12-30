@@ -151,9 +151,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private void ThemeManager_ThemeChanged(object sender, EventArgs e)
     {
         // A new instance (x:Shared="False") resolves its DynamicResource colors against the current palette when it next opens.
-        var menu = Resources["MainContextMenu"] as ContextMenu;
-        menu.DataContext = this;
-        _trayIcon.ContextMenu = menu;
+        _trayIcon.ContextMenu = Resources["MainContextMenu"] as ContextMenu;
     }
 
     /// <summary>
@@ -259,8 +257,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         // Construct the tray icon from the XAML resources.
         _trayIcon = Resources["TrayIcon"] as TaskbarIcon;
+        // H.NotifyIcon assigns its own data context to each replacement menu, including after theme changes.
+        _trayIcon.DataContext = this;
         _trayIcon.ContextMenu = Resources["MainContextMenu"] as ContextMenu;
-        _trayIcon.ContextMenu.DataContext = this;
         try
         {
             _trayIcon.ForceCreate(enablesEfficiencyMode: false);

@@ -231,6 +231,12 @@ Bitte die App zuerst in einen anderen Ordner entpacken oder kopieren und dort st
   <data name="LayerDescription" xml:space="preserve">
     <value>„Immer im Vordergrund“ hält die Uhr über anderen Fenstern. „An Desktop anheften“ hält sie dahinter, und sie bleibt sichtbar, wenn Sie mit Win+D den Desktop anzeigen.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Bei Mauszeigerkontakt ausblenden</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Die Uhr verschwindet, solange der Mauszeiger darüber liegt. Klicks werden durchgereicht. Das Menü öffnet sich über das Symbol im Infobereich.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Klicks durchlassen</value>
   </data>

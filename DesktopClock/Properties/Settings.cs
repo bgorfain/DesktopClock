@@ -390,6 +390,11 @@ public sealed class Settings : INotifyPropertyChanged
     public bool ClickThrough { get; set; } = false;
 
     /// <summary>
+    /// Hide the clock while the pointer is inside its bounds and pass clicks through to the desktop.
+    /// </summary>
+    public bool HideOnHover { get; set; } = false;
+
+    /// <summary>
     /// Experimental option that keeps the right edge fixed while the window width changes.
     /// </summary>
     /// <remarks>

@@ -231,6 +231,12 @@ Pak de app eerst uit of kopieer hem naar een andere map en start hem daarvandaan
   <data name="LayerDescription" xml:space="preserve">
     <value>“Altijd op voorgrond” houdt de klok boven andere vensters. “Aan bureaublad vastmaken” houdt hem erachter, en hij blijft zichtbaar als het bureaublad wordt weergegeven met Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Verbergen bij aanwijzen</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>De klok verdwijnt zolang de aanwijzer erboven staat. Klikken gaan erdoorheen. Open het menu via het systeemvakpictogram.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Doorklikken</value>
   </data>

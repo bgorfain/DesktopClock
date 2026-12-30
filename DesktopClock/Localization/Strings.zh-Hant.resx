@@ -231,6 +231,12 @@
   <data name="LayerDescription" xml:space="preserve">
     <value>「最上層顯示」讓時鐘保持在其他視窗上方。「釘選到桌面」讓時鐘保持在其他視窗後方，按 Win+D 顯示桌面時仍會顯示。</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>滑鼠停留時隱藏</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>指標位於時鐘上方時隱藏時鐘，點擊可穿透。使用系統匣圖示開啟選單。</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>點選穿透</value>
   </data>

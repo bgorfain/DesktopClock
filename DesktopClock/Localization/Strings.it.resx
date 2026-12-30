@@ -231,6 +231,12 @@ Estraila o copiala prima in un'altra cartella, poi avviala da lì.</value>
   <data name="LayerDescription" xml:space="preserve">
     <value>«Sempre in primo piano» mantiene l'orologio sopra le altre finestre. «Aggiungi al desktop» lo mantiene dietro di esse, e resta visibile quando mostri il desktop con Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Nascondi al passaggio del mouse</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>L’orologio scompare finché il puntatore resta sopra di esso. I clic lo attraversano. Apri il menu dall’icona nell’area di notifica.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Ignora i clic</value>
   </data>

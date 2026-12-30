@@ -271,6 +271,14 @@ Extract or copy it to another folder first, then run it from there.</value>
     <value>Always on top keeps the clock above other windows. Pin to desktop keeps it behind them, but still visible when you show the desktop with Win+D.</value>
     <comment>Always on top and Pin to desktop are choices in the Layer dropdown; use the same translations for them. Win+D is the Windows shortcut that shows the desktop. Keep it as is.</comment>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Hide on hover</value>
+    <comment>Window setting for hiding the clock under the pointer.</comment>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Hide the clock while the pointer is over it. Clicks pass through. Use the tray icon to open the menu.</value>
+    <comment>Hover behavior and how to access the menu.</comment>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Click through</value>
   </data>

@@ -231,6 +231,12 @@
   <data name="LayerDescription" xml:space="preserve">
     <value>「常に手前に表示」では、時計をほかのウィンドウより手前に表示します。「デスクトップに固定」では、ほかのウィンドウの後ろに表示し、Win+D でデスクトップを表示したときも見えたままです。</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>マウスを重ねると非表示</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>ポインターが時計の上にある間は時計を隠し、クリックを背後に通します。メニューは通知領域のアイコンから開けます。</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>クリックを透過</value>
   </data>

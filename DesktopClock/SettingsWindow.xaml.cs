@@ -119,13 +119,20 @@ public partial class SettingsWindow : Window
         var anyMatch = false;
         foreach (var button in NavPanel.Children.OfType<Button>())
         {
-            if (button.Tag is not GroupBox section)
+            if (button.Tag is not GroupBox { Content: StackPanel body } section)
                 continue;
 
-            var text = string.Join(" ", SectionText(section)).Replace("_", "");
-            var matches = words.All(word => text.IndexOf(word, StringComparison.CurrentCultureIgnoreCase) >= 0);
-            button.Visibility = section.Visibility = matches ? Visibility.Visible : Visibility.Collapsed;
-            anyMatch |= matches;
+            // Each direct child keeps one setting's label, editor and description together.
+            var sectionMatches = false;
+            foreach (UIElement row in body.Children)
+            {
+                var matches = !_filtering || MatchesSetting(section.Header, row, words);
+                row.Visibility = matches ? Visibility.Visible : Visibility.Collapsed;
+                sectionMatches |= matches;
+            }
+
+            button.Visibility = section.Visibility = sectionMatches ? Visibility.Visible : Visibility.Collapsed;
+            anyMatch |= sectionMatches;
         }
 
         NoMatches.Visibility = anyMatch ? Visibility.Collapsed : Visibility.Visible;
@@ -133,8 +140,14 @@ public partial class SettingsWindow : Window
         UpdateActiveNavButton();
     }
 
+    private static bool MatchesSetting(object header, UIElement row, string[] words)
+    {
+        var text = (header + " " + string.Join(" ", SettingText(row))).Replace("_", "");
+        return words.All(word => text.IndexOf(word, StringComparison.CurrentCultureIgnoreCase) >= 0);
+    }
+
     // Read the localized labels and descriptions without indexing editable text fields.
-    private static IEnumerable<string> SectionText(DependencyObject element)
+    private static IEnumerable<string> SettingText(DependencyObject element)
     {
         if (element is TextBlock block)
         {
@@ -142,7 +155,7 @@ public partial class SettingsWindow : Window
             yield break;
         }
 
-        if (element is TextBox)
+        if (element is TextBox or ComboBox)
             yield break;
 
         foreach (var child in LogicalTreeHelper.GetChildren(element))
@@ -150,7 +163,7 @@ public partial class SettingsWindow : Window
             if (child is string label)
                 yield return label;
             else if (child is DependencyObject nested)
-                foreach (var value in SectionText(nested))
+                foreach (var value in SettingText(nested))
                     yield return value;
         }
     }

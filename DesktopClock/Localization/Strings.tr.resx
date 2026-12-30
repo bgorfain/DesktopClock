@@ -231,6 +231,12 @@ Sorun devam ederse bu bağlantıdan bildirin.</value>
   <data name="LayerDescription" xml:space="preserve">
     <value>“Her zaman üstte” saati diğer pencerelerin üstünde tutar. “Masaüstüne sabitle” saati diğer pencerelerin arkasında tutar ve Win+D ile masaüstünü gösterdiğinizde saat görünür kalır.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Üzerine gelince gizle</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>İşaretçi saatin üzerindeyken saat gizlenir. Tıklamalar arkaya iletilir. Menüyü sistem tepsisi simgesinden açın.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Tıklamaları geçir</value>
   </data>
@@ -754,5 +760,11 @@ Devam edilsin mi?</value>
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} yıl</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Ayarlarda ara</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Eşleşen ayar yok</value>
   </data>
 </root>

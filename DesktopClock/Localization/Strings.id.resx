@@ -231,6 +231,12 @@ Ekstrak atau salin aplikasi ke folder lain terlebih dahulu, lalu jalankan dari s
   <data name="LayerDescription" xml:space="preserve">
     <value>"Selalu di atas" menjaga jam di atas jendela lain. "Sematkan ke desktop" menjaga jam di belakang jendela lain, dan jam tetap terlihat saat Anda menampilkan desktop dengan Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Sembunyikan saat ditunjuk</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Jam menghilang saat penunjuk berada di atasnya. Klik diteruskan. Buka menu melalui ikon baki sistem.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Klik tembus</value>
   </data>
@@ -754,5 +760,11 @@ Lanjutkan?</value>
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} tahun</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Cari pengaturan</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Tidak ada pengaturan yang cocok</value>
   </data>
 </root>

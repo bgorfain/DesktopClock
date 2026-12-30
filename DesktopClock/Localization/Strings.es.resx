@@ -231,6 +231,12 @@ Extráela o cópiala primero a otra carpeta y ejecútala desde allí.</value>
   <data name="LayerDescription" xml:space="preserve">
     <value>«Siempre visible» mantiene el reloj encima de las demás ventanas. «Anclar al escritorio» lo mantiene detrás de ellas, y sigue visible al mostrar el escritorio con Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Ocultar al pasar el cursor</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>El reloj se oculta mientras el cursor está encima. Los clics pasan a través del reloj. Abre el menú desde el icono de la bandeja.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Dejar pasar los clics</value>
   </data>
@@ -754,5 +760,11 @@ Si la versión oficial también falla, notifícalo en ese vínculo e incluye est
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>un año|{0} años</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Buscar en la configuración</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>No hay ajustes coincidentes</value>
   </data>
 </root>

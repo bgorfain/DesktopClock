@@ -231,6 +231,12 @@
   <data name="LayerDescription" xml:space="preserve">
     <value>«Поверх всех окон» держит часы над другими окнами. «Закрепить на рабочем столе» держит их позади других окон, и они остаются видимыми, когда вы показываете рабочий стол клавишами Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Скрывать при наведении</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Пока указатель находится над часами, они скрыты и пропускают щелчки. Откройте меню через значок в области уведомлений.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Пропускать щелчки</value>
   </data>
@@ -754,5 +760,11 @@
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} год|{0} года|{0} лет</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Поиск настроек</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Подходящих настроек нет</value>
   </data>
 </root>

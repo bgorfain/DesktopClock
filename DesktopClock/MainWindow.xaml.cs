@@ -9,6 +9,8 @@ using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Threading;
 using DesktopClock.Properties;
 using DesktopClock.Utilities;
 using H.NotifyIcon;
@@ -23,6 +25,7 @@ namespace DesktopClock;
 public partial class MainWindow : Window, INotifyPropertyChanged
 {
     private readonly SystemClockTimer _systemClockTimer;
+    private readonly DispatcherTimer _hoverTimer = new() { Interval = TimeSpan.FromMilliseconds(50) };
     private TaskbarIcon _trayIcon;
     private TimeZoneInfo _timeZone;
     private CultureInfo _culture = CultureInfo.CurrentCulture;
@@ -62,6 +65,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         ExitCommand = new RelayCommand(Exit);
 
         InitializeComponent();
+        _hoverTimer.Tick += (_, _) => UpdateHoverOpacity();
         DataContext = this;
 
         _timeZone = Settings.Default.TimeZoneInfo;
@@ -151,9 +155,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private void ThemeManager_ThemeChanged(object sender, EventArgs e)
     {
         // A new instance (x:Shared="False") resolves its DynamicResource colors against the current palette when it next opens.
-        var menu = Resources["MainContextMenu"] as ContextMenu;
-        menu.DataContext = this;
-        _trayIcon.ContextMenu = menu;
+        _trayIcon.ContextMenu = Resources["MainContextMenu"] as ContextMenu;
     }
 
     /// <summary>
@@ -235,6 +237,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     protected override void OnClosed(EventArgs e)
     {
+        _hoverTimer.Stop();
         Settings.Default.PropertyChanged -= Settings_PropertyChanged;
         ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
         SystemEvents.TimeChanged -= SystemEvents_TimeChanged;
@@ -259,8 +262,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         // Construct the tray icon from the XAML resources.
         _trayIcon = Resources["TrayIcon"] as TaskbarIcon;
+        // H.NotifyIcon assigns its own data context to each replacement menu, including after theme changes.
+        _trayIcon.DataContext = this;
         _trayIcon.ContextMenu = Resources["MainContextMenu"] as ContextMenu;
-        _trayIcon.ContextMenu.DataContext = this;
         try
         {
             _trayIcon.ForceCreate(enablesEfficiencyMode: false);
@@ -301,7 +305,8 @@ public partial class MainWindow : Window, INotifyPropertyChanged
                 break;
 
             case nameof(Settings.Default.ClickThrough):
-                this.SetClickThrough(Settings.Default.ClickThrough);
+            case nameof(Settings.Default.HideOnHover):
+                ApplyPointerSettings();
                 break;
 
             // Always on top and Pin to desktop pull the clock in opposite directions, so turning one on turns the other off.
@@ -510,6 +515,29 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         }
     }
 
+    private void ApplyPointerSettings()
+    {
+        this.SetClickThrough(Settings.Default.ClickThrough || Settings.Default.HideOnHover);
+        _hoverTimer.IsEnabled = Settings.Default.HideOnHover;
+        UpdateHoverOpacity();
+    }
+
+    private void UpdateHoverOpacity()
+    {
+        // Click-through windows receive no mouse leave event. Compare both positions in screen pixels.
+        var hide = false;
+        if (Settings.Default.HideOnHover && IsVisible && WindowState != WindowState.Minimized &&
+            NativeMethods.GetWindowRect(new WindowInteropHelper(this).Handle, out var bounds))
+        {
+            var cursor = System.Windows.Forms.Cursor.Position;
+            hide = cursor.X >= bounds.Left && cursor.X < bounds.Right &&
+                   cursor.Y >= bounds.Top && cursor.Y < bounds.Bottom;
+        }
+
+        // Leave visibility to manual hide, startup and fullscreen handling.
+        Opacity = hide ? 0 : 1;
+    }
+
     private void Window_SourceInitialized(object sender, EventArgs e)
     {
         // Apply the window styles before restoring the placement, because Windows reads it in screen coordinates for tool windows (Hide from Alt+Tab) but relative to the work area otherwise, so restoring it first moves the clock down by the height of a top taskbar on every start.
@@ -518,9 +546,6 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         PixelShifter?.UpdateBasePosition(this);
         this.SnapWhileDragging();
         UpdateDesktopPinner();
-
-        // Apply click-through setting.
-        this.SetClickThrough(Settings.Default.ClickThrough);
 
         UpdateTimeString();
         _systemClockTimer.Start();
@@ -538,7 +563,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         // Show the window now that it's finished loading.
         // This was mainly done to stop the StartHidden option from flashing the window briefly.
-        Opacity = 1;
+        ApplyPointerSettings();
     }
 
     private void Window_ContentRendered(object sender, EventArgs e)

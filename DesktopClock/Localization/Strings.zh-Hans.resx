@@ -231,6 +231,12 @@
   <data name="LayerDescription" xml:space="preserve">
     <value>“置顶”使时钟始终位于其他窗口之上。“固定到桌面”使时钟位于其他窗口之后，按 Win+D 显示桌面时仍然可见。</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>悬停时隐藏</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>指针位于时钟上方时隐藏时钟，点击可穿透。使用托盘图标打开菜单。</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>点击穿透</value>
   </data>
@@ -754,5 +760,11 @@
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0}年</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>搜索设置</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>没有匹配的设置</value>
   </data>
 </root>

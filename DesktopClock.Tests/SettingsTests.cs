@@ -26,6 +26,8 @@ public class SettingsPersistenceTests
         original.Format = "{HH:mm:ss}";
         original.RunOnStartup = true;
         original.ClickThrough = true;
+        Assert.False(original.HideOnHover);
+        original.HideOnHover = true;
         original.SettingsWindowWidth = 840;
         original.SettingsWindowHeight = 640;
         original.SettingsScrollPosition = 128;
@@ -44,6 +46,7 @@ public class SettingsPersistenceTests
         Assert.Equal(original.Format, loaded.Format);
         Assert.Equal(original.RunOnStartup, loaded.RunOnStartup);
         Assert.Equal(original.ClickThrough, loaded.ClickThrough);
+        Assert.True(loaded.HideOnHover);
         Assert.Equal(original.SettingsWindowWidth, loaded.SettingsWindowWidth);
         Assert.Equal(original.SettingsWindowHeight, loaded.SettingsWindowHeight);
         Assert.Equal(original.SettingsScrollPosition, loaded.SettingsScrollPosition);

@@ -22,12 +22,16 @@
         Foreground="{DynamicResource TextPrimaryBrush}"
         SourceInitialized="Window_SourceInitialized">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <Border Grid.Column="0">
+        <Border Grid.Column="0" Grid.RowSpan="2">
             <Grid Margin="8">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -125,7 +129,16 @@
             </Grid>
         </Border>
 
+        <DockPanel Grid.Column="1" Margin="24,16,24,0">
+            <TextBlock Text="{local:Loc SearchSettings}"
+                       VerticalAlignment="Center" Margin="0,0,12,0" />
+            <TextBox x:Name="SearchBox"
+                     AutomationProperties.Name="{local:Loc SearchSettings}"
+                     ToolTip="Ctrl+F"
+                     TextChanged="SearchBox_TextChanged" />
+        </DockPanel>
         <ScrollViewer x:Name="SettingsScrollViewer"
+                      Grid.Row="1"
                       Grid.Column="1"
                       VerticalScrollBarVisibility="Auto"
                       HorizontalScrollBarVisibility="Disabled"
@@ -133,6 +146,8 @@
                       Loaded="SettingsScrollViewer_Loaded">
             <StackPanel x:Name="SettingsContent"
                         Margin="24,24,24,0">
+            <TextBlock x:Name="NoMatches" Visibility="Collapsed"
+                       Text="{local:Loc NoMatchingSettings}" />
             <GroupBox x:Name="DisplaySection"
                       Header="{local:Loc SectionDisplay}"
                       Style="{StaticResource CardGroupBox}">
@@ -231,6 +246,12 @@
                     <CheckBox Content="{local:Loc ClickThrough}"
                               IsChecked="{Binding Settings.ClickThrough, Mode=TwoWay}" />
                     <TextBlock Text="{local:Loc ClickThroughDescription}"
+                               Margin="0,0,0,16"
+                               Style="{StaticResource DescriptionTextBlock}" />
+
+                    <CheckBox Content="{local:Loc HideOnHover}"
+                              IsChecked="{Binding Settings.HideOnHover, Mode=TwoWay}" />
+                    <TextBlock Text="{local:Loc HideOnHoverDescription}"
                                Margin="0,0,0,16"
                                Style="{StaticResource DescriptionTextBlock}" />
 

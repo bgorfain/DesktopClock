@@ -231,6 +231,12 @@
   <data name="LayerDescription" xml:space="preserve">
     <value>«Поверх усіх вікон» тримає годинник над іншими вікнами. «Закріпити на робочому столі» тримає його позаду інших вікон, і він лишається видимим, коли ви показуєте робочий стіл клавішами Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Ховати при наведенні</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Поки вказівник над годинником, він прихований і пропускає клацання. Відкрийте меню через піктограму в області сповіщень.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Пропускати клацання</value>
   </data>
@@ -754,5 +760,11 @@
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} рік|{0} роки|{0} років</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Пошук налаштувань</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Відповідних налаштувань немає</value>
   </data>
 </root>

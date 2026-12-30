@@ -231,6 +231,12 @@ Najpierw wypakuj lub skopiuj ją do innego folderu, a następnie uruchom ją sta
   <data name="LayerDescription" xml:space="preserve">
     <value>„Zawsze na wierzchu” utrzymuje zegar nad innymi oknami. „Przypnij do pulpitu” utrzymuje go za nimi, a zegar pozostaje widoczny, gdy pokazujesz pulpit za pomocą Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Ukryj po najechaniu</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Zegar znika, gdy znajduje się nad nim wskaźnik. Kliknięcia trafiają do okna pod spodem. Otwórz menu za pomocą ikony w zasobniku.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Przepuszczaj kliknięcia</value>
   </data>
@@ -754,5 +760,11 @@ Czy kontynuować?</value>
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>rok|{0} lata|{0} lat</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Szukaj w ustawieniach</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Brak pasujących ustawień</value>
   </data>
 </root>

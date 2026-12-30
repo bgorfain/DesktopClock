@@ -231,6 +231,12 @@ Extrayez-la ou copiez-la d'abord dans un autre dossier, puis lancez-la depuis ce
   <data name="LayerDescription" xml:space="preserve">
     <value>« Toujours au premier plan » garde l'horloge au-dessus des autres fenêtres. « Épingler au bureau » la garde derrière elles, et elle reste visible quand vous affichez le bureau avec Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Masquer au survol</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>L’horloge disparaît tant que le pointeur la survole. Les clics passent à travers. Ouvrez le menu via l’icône de la zone de notification.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Clics traversants</value>
   </data>
@@ -754,5 +760,11 @@ Continuer ?</value>
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>un an|{0} ans</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Rechercher dans les paramètres</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Aucun paramètre correspondant</value>
   </data>
 </root>

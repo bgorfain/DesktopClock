@@ -231,6 +231,12 @@ Extraia ou copie o aplicativo para outra pasta primeiro e execute-o de lá.</val
   <data name="LayerDescription" xml:space="preserve">
     <value>“Sempre visível” mantém o relógio acima das outras janelas. “Fixar na área de trabalho” o mantém atrás delas, e ele continua visível quando você mostra a área de trabalho com Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Ocultar ao passar o mouse</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>O relógio desaparece enquanto o ponteiro estiver sobre ele. Os cliques passam pelo relógio. Abra o menu pelo ícone na bandeja.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Deixar passar cliques</value>
   </data>
@@ -754,5 +760,11 @@ Continuar?</value>
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>um ano|{0} anos</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Pesquisar configurações</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Nenhuma configuração encontrada</value>
   </data>
 </root>

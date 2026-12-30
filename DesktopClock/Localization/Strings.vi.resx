@@ -231,6 +231,12 @@ Hãy giải nén hoặc sao chép ứng dụng vào thư mục khác trước, r
   <data name="LayerDescription" xml:space="preserve">
     <value>“Luôn ở trên cùng” giữ đồng hồ ở trên các cửa sổ khác. “Ghim vào màn hình nền” giữ đồng hồ phía sau các cửa sổ khác, và đồng hồ vẫn hiển thị khi bạn hiện màn hình nền bằng Win+D.</value>
   </data>
+  <data name="HideOnHover" xml:space="preserve">
+    <value>Ẩn khi trỏ chuột</value>
+  </data>
+  <data name="HideOnHoverDescription" xml:space="preserve">
+    <value>Đồng hồ ẩn khi con trỏ nằm trên nó. Các cú nhấp chuột được chuyển xuống dưới. Mở menu từ biểu tượng khay hệ thống.</value>
+  </data>
   <data name="ClickThrough" xml:space="preserve">
     <value>Bấm xuyên qua</value>
   </data>
@@ -754,5 +760,11 @@ Tiếp tục?</value>
   </data>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} năm</value>
+  </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Tìm trong cài đặt</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Không có cài đặt phù hợp</value>
   </data>
 </root>

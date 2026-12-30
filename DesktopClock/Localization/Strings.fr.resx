@@ -267,6 +267,12 @@ Extrayez-la ou copiez-la d'abord dans un autre dossier, puis lancez-la depuis ce
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Garder le bord droit fixe quand la longueur du texte change.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Décalage de pixels amélioré</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Toutes les cinq minutes, déplacer l’horloge au hasard de 30 pixels maximum sur chaque axe depuis sa position initiale.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Décalage des pixels</value>
   </data>

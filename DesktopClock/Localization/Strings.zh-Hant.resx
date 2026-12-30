@@ -267,6 +267,12 @@
   <data name="AlignRightDescription" xml:space="preserve">
     <value>文字長度變更時，保持右側邊緣固定。</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>增強像素位移</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>每 5 分鐘將時鐘從原始位置隨機移動一次，水平和垂直方向各最多移動 30 像素。</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>像素位移</value>
   </data>

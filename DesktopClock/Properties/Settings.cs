@@ -407,6 +407,8 @@ public sealed class Settings : INotifyPropertyChanged
     /// </remarks>
     public bool BurnInMitigation { get; set; } = false;
 
+    public bool EnhancedPixelShifting { get; set; } = false;
+
     /// <summary>
     /// Path to the WAV file used for clock and countdown alerts.
     /// </summary>

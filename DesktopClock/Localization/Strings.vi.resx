@@ -267,6 +267,12 @@ Hãy giải nén hoặc sao chép ứng dụng vào thư mục khác trước, r
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Giữ cố định cạnh phải khi độ dài văn bản thay đổi.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Dịch chuyển điểm ảnh nâng cao</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Cứ mỗi năm phút, di chuyển đồng hồ ngẫu nhiên tối đa 30 điểm ảnh theo chiều ngang và chiều dọc so với vị trí ban đầu.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Dịch chuyển điểm ảnh</value>
   </data>

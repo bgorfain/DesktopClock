@@ -308,6 +308,12 @@ Extract or copy it to another folder first, then run it from there.</value>
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Keep the right edge fixed when the text length changes.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Enhanced pixel shifting</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Every five minutes, move the clock randomly up to 30 pixels horizontally and vertically from its original position.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Pixel shifting</value>
   </data>

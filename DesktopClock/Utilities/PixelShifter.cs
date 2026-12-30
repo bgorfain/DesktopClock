@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
+using Screen = System.Windows.Forms.Screen;
 
 namespace DesktopClock.Utilities;
 
 public class PixelShifter
 {
+    private readonly Random _random = new();
     private double _totalShiftX;
     private double _totalShiftY;
     private int _directionX = 1;
@@ -56,14 +60,49 @@ public class PixelShifter
         return ShiftAxis(ref _totalShiftY, ref _directionY, maxOffset);
     }
 
+    public static bool IsShiftDue(DateTimeOffset second, bool enhanced) =>
+        second.Second == 0 && (!enhanced || second.Minute % 5 == 0);
+
+    // Keep the original position available even if the user deliberately placed part of the clock off screen.
+    public static int EnhancedOffset(Random random, double spaceBefore, double spaceAfter)
+    {
+        const int limit = 30;
+        int Available(double space) => (int)Math.Floor(Math.Max(0, Math.Min(limit, space)));
+
+        return random.Next(-Available(spaceBefore), Available(spaceAfter) + 1);
+    }
+
+    private void RandomizeShift(Window window)
+    {
+        // Screen bounds are physical pixels, while WPF positions and sizes are device-independent.
+        var bounds = Screen.FromHandle(new WindowInteropHelper(window).Handle).Bounds;
+        var dpi = VisualTreeHelper.GetDpi(window);
+        var origin = window.PointToScreen(new Point());
+        var left = origin.X - _totalShiftX * dpi.DpiScaleX;
+        var top = origin.Y - _totalShiftY * dpi.DpiScaleY;
+        var right = left + window.ActualWidth * dpi.DpiScaleX;
+        var bottom = top + window.ActualHeight * dpi.DpiScaleY;
+
+        _totalShiftX = EnhancedOffset(_random, left - bounds.Left, bounds.Right - right) / dpi.DpiScaleX;
+        _totalShiftY = EnhancedOffset(_random, top - bounds.Top, bounds.Bottom - bottom) / dpi.DpiScaleY;
+    }
+
     /// <summary>
     /// Applies the current shift to the window's position.
     /// </summary>
-    public void ApplyShift(Window window)
+    public void ApplyShift(Window window, bool enhanced = false)
     {
         UpdateBaseIfMoved(window);
-        ShiftX(window.ActualWidth);
-        ShiftY(window.ActualHeight);
+        if (enhanced)
+        {
+            RandomizeShift(window);
+        }
+        else
+        {
+            ShiftX(window.ActualWidth);
+            ShiftY(window.ActualHeight);
+        }
+
         window.Left = _baseLeft + _totalShiftX;
         window.Top = _baseTop + _totalShiftY;
     }

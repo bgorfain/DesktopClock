@@ -267,6 +267,12 @@ Sorun devam ederse bu bağlantıdan bildirin.</value>
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Metin uzunluğu değiştiğinde sağ kenarı sabit tutun.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Gelişmiş piksel kaydırma</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Her beş dakikada bir saati başlangıç konumundan yatay ve dikey olarak en fazla 30 piksel rastgele kaydır.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Piksel kaydırma</value>
   </data>

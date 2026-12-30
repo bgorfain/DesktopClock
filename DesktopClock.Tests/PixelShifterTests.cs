@@ -6,6 +6,41 @@ namespace DesktopClock.Tests;
 public class PixelShifterTests
 {
     [Theory]
+    [InlineData(0, 0, true, true)]
+    [InlineData(5, 0, true, true)]
+    [InlineData(55, 0, true, true)]
+    [InlineData(6, 0, true, false)]
+    [InlineData(5, 1, true, false)]
+    [InlineData(6, 0, false, true)]
+    [InlineData(6, 1, false, false)]
+    public void IsShiftDue_UsesMinuteBoundaries(int minute, int second, bool enhanced, bool expected)
+    {
+        var time = new DateTimeOffset(2026, 1, 1, 12, minute, second, TimeSpan.Zero);
+
+        Assert.Equal(expected, PixelShifter.IsShiftDue(time, enhanced));
+    }
+
+    [Theory]
+    [InlineData(100, 100, -30, 30)]
+    [InlineData(0, 100, 0, 30)]
+    [InlineData(100, 0, -30, 0)]
+    [InlineData(4.75, 8.25, -4, 8)]
+    [InlineData(-10, -5, 0, 0)]
+    public void EnhancedOffset_UsesAvailableWholePixels(double before, double after, int min, int max)
+    {
+        var random = new Random(42);
+        var seen = new System.Collections.Generic.HashSet<int>();
+        for (var i = 0; i < 1000; i++)
+        {
+            var offset = PixelShifter.EnhancedOffset(random, before, after);
+            Assert.InRange(offset, min, max);
+            seen.Add(offset);
+        }
+
+        Assert.Equal(max - min + 1, seen.Count);
+    }
+
+    [Theory]
     [InlineData(50, 0.1, 100, 5)]
     [InlineData(20, 0.5, 4, 4)]
     public void GetEffectiveMaxOffset_ShouldUseWindowSizeRatio(double windowSize, double ratio, int maxOffset, double expected)

@@ -441,7 +441,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
     private void TryShiftPixels(DateTimeOffset second)
     {
-        if (!Settings.Default.BurnInMitigation || !PixelShifter.IsShiftDue(second, Settings.Default.EnhancedPixelShifting))
+        if (!Settings.Default.BurnInMitigation || second.Second != 0)
             return;
 
         Dispatcher.BeginInvoke(new Action(() =>
@@ -449,7 +449,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             if (!IsVisible || WindowState == WindowState.Minimized)
                 return;
 
-            PixelShifter?.ApplyShift(this, Settings.Default.EnhancedPixelShifting);
+            var enhanced = Settings.Default.EnhancedPixelShifting;
+            var shifter = PixelShifter;
+            if (shifter?.IsShiftDue(second, enhanced) == true)
+                shifter.ApplyShift(this, enhanced);
         }));
     }
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using DesktopClock.Utilities;
 
 namespace DesktopClock.Tests;
@@ -13,11 +14,12 @@ public class PixelShifterTests
     [InlineData(5, 1, true, false)]
     [InlineData(6, 0, false, true)]
     [InlineData(6, 1, false, false)]
-    public void IsShiftDue_UsesMinuteBoundaries(int minute, int second, bool enhanced, bool expected)
+    public void IsShiftDue_ShouldUseMinuteBoundaries(int minute, int second, bool enhanced, bool expected)
     {
+        var shifter = new PixelShifter();
         var time = new DateTimeOffset(2026, 1, 1, 12, minute, second, TimeSpan.Zero);
 
-        Assert.Equal(expected, PixelShifter.IsShiftDue(time, enhanced));
+        Assert.Equal(expected, shifter.IsShiftDue(time, enhanced));
     }
 
     [Theory]
@@ -26,18 +28,45 @@ public class PixelShifterTests
     [InlineData(100, 0, -30, 0)]
     [InlineData(4.75, 8.25, -4, 8)]
     [InlineData(-10, -5, 0, 0)]
-    public void EnhancedOffset_UsesAvailableWholePixels(double before, double after, int min, int max)
+    public void GetEnhancedOffset_ShouldUseAvailableWholePixels(double before, double after, int min, int max)
     {
+        var shifter = new PixelShifter();
         var random = new Random(42);
-        var seen = new System.Collections.Generic.HashSet<int>();
+        var seen = new HashSet<int>();
+
         for (var i = 0; i < 1000; i++)
         {
-            var offset = PixelShifter.EnhancedOffset(random, before, after);
+            var offset = shifter.GetEnhancedOffset(random, before, after);
             Assert.InRange(offset, min, max);
             seen.Add(offset);
         }
 
         Assert.Equal(max - min + 1, seen.Count);
+    }
+
+    [Theory]
+    [InlineData(10, 10, true)]
+    [InlineData(10, 5, false)]
+    [InlineData(0, 0, false)]
+    public void IsShiftDue_ShouldRespectEnhancedInterval(int interval, int minute, bool expected)
+    {
+        var shifter = new PixelShifter { EnhancedShiftIntervalMinutes = interval };
+        var time = new DateTimeOffset(2026, 1, 1, 12, minute, 0, TimeSpan.Zero);
+
+        Assert.Equal(expected, shifter.IsShiftDue(time, true));
+        Assert.True(shifter.IsShiftDue(time, false));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(8)]
+    public void GetEnhancedOffset_ShouldRespectEnhancedLimit(int limit)
+    {
+        var shifter = new PixelShifter { EnhancedMaxPixelOffset = limit };
+        var random = new Random(42);
+
+        for (var i = 0; i < 100; i++)
+            Assert.InRange(shifter.GetEnhancedOffset(random, 100, 100), -limit, limit);
     }
 
     [Theory]
@@ -125,6 +154,8 @@ public class PixelShifterTests
 
         Assert.Equal(1, shifter.PixelsPerShift);
         Assert.Equal(4, shifter.MaxPixelOffset);
+        Assert.Equal(30, shifter.EnhancedMaxPixelOffset);
+        Assert.Equal(5, shifter.EnhancedShiftIntervalMinutes);
         Assert.Equal(0.1, shifter.MaxPixelOffsetRatio, 5);
     }
 }

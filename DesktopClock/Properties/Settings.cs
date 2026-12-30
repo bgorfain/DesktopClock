@@ -407,6 +407,9 @@ public sealed class Settings : INotifyPropertyChanged
     /// </remarks>
     public bool BurnInMitigation { get; set; } = false;
 
+    /// <summary>
+    /// Uses larger random offsets every five minutes when pixel shifting is enabled.
+    /// </summary>
     public bool EnhancedPixelShifting { get; set; } = false;
 
     /// <summary>

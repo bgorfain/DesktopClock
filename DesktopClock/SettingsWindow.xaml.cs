@@ -21,6 +21,7 @@ public partial class SettingsWindow : Window
 {
     private bool _restoringScrollPosition = true;
     private DateTime _navClickTime = DateTime.MinValue;
+    private bool _filtering;
 
     public SettingsWindow()
     {
@@ -92,6 +93,66 @@ public partial class SettingsWindow : Window
     private void PickOuterColor(object sender, RoutedEventArgs e)
     {
         PickColor(color => ViewModel.Settings.OuterColor = color, ViewModel.Settings.OuterColor);
+    }
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        base.OnPreviewKeyDown(e);
+        if (e.Key == Key.F && Keyboard.Modifiers == ModifierKeys.Control)
+        {
+            SearchBox.Focus();
+            SearchBox.SelectAll();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape && SearchBox.IsKeyboardFocusWithin && SearchBox.Text.Length > 0)
+        {
+            SearchBox.Clear();
+            e.Handled = true;
+        }
+    }
+
+    private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        var words = SearchBox.Text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+        _filtering = words.Length > 0;
+        _navClickTime = DateTime.MinValue;
+        var anyMatch = false;
+        foreach (var button in NavPanel.Children.OfType<Button>())
+        {
+            if (button.Tag is not GroupBox section)
+                continue;
+
+            var text = string.Join(" ", SectionText(section)).Replace("_", "");
+            var matches = words.All(word => text.IndexOf(word, StringComparison.CurrentCultureIgnoreCase) >= 0);
+            button.Visibility = section.Visibility = matches ? Visibility.Visible : Visibility.Collapsed;
+            anyMatch |= matches;
+        }
+
+        NoMatches.Visibility = anyMatch ? Visibility.Collapsed : Visibility.Visible;
+        SettingsScrollViewer.ScrollToVerticalOffset(_filtering ? 0 : ViewModel.Settings.SettingsScrollPosition);
+        UpdateActiveNavButton();
+    }
+
+    // Read the localized labels and descriptions without indexing editable text fields.
+    private static IEnumerable<string> SectionText(DependencyObject element)
+    {
+        if (element is TextBlock block)
+        {
+            yield return block.Text;
+            yield break;
+        }
+
+        if (element is TextBox)
+            yield break;
+
+        foreach (var child in LogicalTreeHelper.GetChildren(element))
+        {
+            if (child is string label)
+                yield return label;
+            else if (child is DependencyObject nested)
+                foreach (var value in SectionText(nested))
+                    yield return value;
+        }
     }
 
     private void NavigateToSection(object sender, RoutedEventArgs e)
@@ -229,7 +290,7 @@ public partial class SettingsWindow : Window
     {
         UpdateActiveNavButton();
 
-        if (_restoringScrollPosition)
+        if (_restoringScrollPosition || _filtering)
         {
             return;
         }
@@ -253,7 +314,7 @@ public partial class SettingsWindow : Window
             return;
         }
 
-        var buttons = NavPanel.Children.OfType<Button>().Where(b => b.Tag is FrameworkElement).ToList();
+        var buttons = NavPanel.Children.OfType<Button>().Where(b => b.Visibility == Visibility.Visible && b.Tag is FrameworkElement).ToList();
 
         if (buttons.Count == 0)
         {
@@ -303,7 +364,8 @@ public partial class SettingsWindow : Window
 
     private void SettingsWindow_Closing(object sender, CancelEventArgs e)
     {
-        ViewModel.Settings.SettingsScrollPosition = SettingsScrollViewer.VerticalOffset;
+        if (!_filtering)
+            ViewModel.Settings.SettingsScrollPosition = SettingsScrollViewer.VerticalOffset;
     }
 
     private void OpenUrl(string url)

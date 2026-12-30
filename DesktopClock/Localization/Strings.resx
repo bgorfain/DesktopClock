@@ -886,4 +886,12 @@ Continue?</value>
     <value>a year|{0} years</value>
     <comment>Plural forms separated by |. Each form goes into both RelativeFuture ("in {0}") and RelativePast ("{0} ago"), so it must read correctly in both. Most languages use one|other, where one is only used for exactly 1. Polish, Russian, and Ukrainian use one|few|many; in Russian and Ukrainian "one" also covers 21, 31, 101 and so on, so every form needs {0}. Chinese, Japanese, Korean, Vietnamese, Indonesian, and Turkish use a single form with {0}. Keep {0} in every form that covers more than one number.</comment>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Search settings</value>
+    <comment>Label for the settings search field.</comment>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>No matching settings</value>
+    <comment>Shown when no settings sections match the search.</comment>
+  </data>
 </root>

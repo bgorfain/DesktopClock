@@ -761,4 +761,10 @@ Devam edilsin mi?</value>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} yıl</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Ayarlarda ara</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Eşleşen ayar yok</value>
+  </data>
 </root>

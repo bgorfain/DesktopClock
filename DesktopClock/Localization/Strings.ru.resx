@@ -761,4 +761,10 @@
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} год|{0} года|{0} лет</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Поиск настроек</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Подходящих настроек нет</value>
+  </data>
 </root>

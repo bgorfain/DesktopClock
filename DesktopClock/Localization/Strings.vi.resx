@@ -761,4 +761,10 @@ Tiếp tục?</value>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} năm</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Tìm trong cài đặt</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Không có cài đặt phù hợp</value>
+  </data>
 </root>

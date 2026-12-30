@@ -761,4 +761,10 @@ Fortfahren?</value>
   <data name="RelativeYears" xml:space="preserve">
     <value>einem Jahr|{0} Jahren</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Einstellungen durchsuchen</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Keine passenden Einstellungen</value>
+  </data>
 </root>

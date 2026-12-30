@@ -761,4 +761,10 @@
   <data name="RelativeYears" xml:space="preserve">
     <value>{0}년</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>설정 검색</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>일치하는 설정이 없습니다</value>
+  </data>
 </root>

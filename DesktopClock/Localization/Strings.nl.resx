@@ -761,4 +761,10 @@ Doorgaan?</value>
   <data name="RelativeYears" xml:space="preserve">
     <value>een jaar|{0} jaar</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Instellingen zoeken</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Geen overeenkomende instellingen</value>
+  </data>
 </root>

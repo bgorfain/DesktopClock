@@ -761,4 +761,10 @@ Czy kontynuować?</value>
   <data name="RelativeYears" xml:space="preserve">
     <value>rok|{0} lata|{0} lat</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Szukaj w ustawieniach</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Brak pasujących ustawień</value>
+  </data>
 </root>

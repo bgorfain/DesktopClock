@@ -761,4 +761,10 @@ Si la versión oficial también falla, notifícalo en ese vínculo e incluye est
   <data name="RelativeYears" xml:space="preserve">
     <value>un año|{0} años</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Buscar en la configuración</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>No hay ajustes coincidentes</value>
+  </data>
 </root>

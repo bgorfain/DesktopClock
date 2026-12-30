@@ -761,4 +761,10 @@ Lanjutkan?</value>
   <data name="RelativeYears" xml:space="preserve">
     <value>{0} tahun</value>
   </data>
+  <data name="SearchSettings" xml:space="preserve">
+    <value>Cari pengaturan</value>
+  </data>
+  <data name="NoMatchingSettings" xml:space="preserve">
+    <value>Tidak ada pengaturan yang cocok</value>
+  </data>
 </root>

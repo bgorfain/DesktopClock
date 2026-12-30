@@ -267,6 +267,12 @@ Ekstrak atau salin aplikasi ke folder lain terlebih dahulu, lalu jalankan dari s
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Pertahankan posisi tepi kanan saat panjang teks berubah.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Pergeseran piksel lanjutan</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Setiap lima menit, geser jam secara acak hingga 30 piksel secara horizontal dan vertikal dari posisi awal.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Pergeseran piksel</value>
   </data>

@@ -267,6 +267,12 @@ Bitte die App zuerst in einen anderen Ordner entpacken oder kopieren und dort st
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Den rechten Rand fixieren, wenn sich die Textlänge ändert.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Erweiterte Pixelverschiebung</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Die Uhr alle fünf Minuten zufällig um bis zu 30 Pixel horizontal und vertikal von der Ausgangsposition verschieben.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Pixelverschiebung</value>
   </data>

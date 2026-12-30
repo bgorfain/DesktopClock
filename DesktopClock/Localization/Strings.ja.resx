@@ -267,6 +267,12 @@
   <data name="AlignRightDescription" xml:space="preserve">
     <value>テキストの長さが変わっても右端の位置を固定します。</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>ピクセルシフトの強化</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>5 分ごとに、時計を元の位置から上下左右に最大 30 ピクセルずつランダムに移動します。</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>ピクセル シフト</value>
   </data>

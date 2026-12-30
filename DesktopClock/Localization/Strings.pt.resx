@@ -267,6 +267,12 @@ Extraia ou copie o aplicativo para outra pasta primeiro e execute-o de lá.</val
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Mantém a borda direita fixa quando o comprimento do texto muda.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Deslocamento de pixels aprimorado</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>A cada cinco minutos, mova o relógio aleatoriamente até 30 pixels na horizontal e na vertical em relação à posição original.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Deslocamento de pixels</value>
   </data>

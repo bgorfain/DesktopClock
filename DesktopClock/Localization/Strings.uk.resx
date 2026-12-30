@@ -267,6 +267,12 @@
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Утримувати правий край на місці, коли змінюється довжина тексту.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Посилений зсув пікселів</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Кожні п’ять хвилин випадково зміщувати годинник до 30 пікселів по горизонталі й вертикалі від початкового положення.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Зсув пікселів</value>
   </data>

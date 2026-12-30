@@ -267,6 +267,12 @@ Extráela o cópiala primero a otra carpeta y ejecútala desde allí.</value>
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Mantiene fijo el borde derecho cuando cambia la longitud del texto.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Desplazamiento de píxeles mejorado</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Cada cinco minutos, mueve el reloj al azar hasta 30 píxeles en horizontal y vertical desde su posición original.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Desplazamiento de píxeles</value>
   </data>

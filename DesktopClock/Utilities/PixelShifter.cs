@@ -1,10 +1,14 @@
 ﻿using System;
 using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
+using Screen = System.Windows.Forms.Screen;
 
 namespace DesktopClock.Utilities;
 
 public class PixelShifter
 {
+    private readonly Random _random = new();
     private double _totalShiftX;
     private double _totalShiftY;
     private int _directionX = 1;
@@ -27,6 +31,16 @@ public class PixelShifter
     /// The ratio of the window size that determines the effective max drift.
     /// </summary>
     public double MaxPixelOffsetRatio { get; set; } = 0.1;
+
+    /// <summary>
+    /// The maximum drift from the original position in physical pixels on each axis in enhanced mode.
+    /// </summary>
+    public int EnhancedMaxPixelOffset { get; set; } = 30;
+
+    /// <summary>
+    /// The number of minutes between random shifts in enhanced mode.
+    /// </summary>
+    public int EnhancedShiftIntervalMinutes { get; set; } = 5;
 
     /// <summary>
     /// The total amount shifted horizontally.
@@ -57,13 +71,47 @@ public class PixelShifter
     }
 
     /// <summary>
+    /// Checks for the start of a minute in standard mode or the configured interval in enhanced mode.
+    /// </summary>
+    public bool IsShiftDue(DateTimeOffset second, bool enhanced)
+    {
+        if (second.Second != 0)
+            return false;
+
+        var interval = enhanced ? EnhancedShiftIntervalMinutes : 1;
+        return interval > 0 && (int)second.TimeOfDay.TotalMinutes % interval == 0;
+    }
+
+    /// <summary>
+    /// Returns a random offset in whole pixels within the available space on either side of the clock.
+    /// </summary>
+    public int GetEnhancedOffset(Random random, double spaceBefore, double spaceAfter)
+    {
+        if (EnhancedMaxPixelOffset <= 0)
+            return 0;
+
+        // A clock placed partly off screen can move back onto the screen, but no farther off it.
+        var before = (int)Math.Min(EnhancedMaxPixelOffset, Math.Max(0, spaceBefore));
+        var after = (int)Math.Min(EnhancedMaxPixelOffset, Math.Max(0, spaceAfter));
+        return random.Next(-before, after + 1);
+    }
+
+    /// <summary>
     /// Applies the current shift to the window's position.
     /// </summary>
-    public void ApplyShift(Window window)
+    public void ApplyShift(Window window, bool enhanced = false)
     {
         UpdateBaseIfMoved(window);
-        ShiftX(window.ActualWidth);
-        ShiftY(window.ActualHeight);
+        if (enhanced)
+        {
+            RandomizeShift(window);
+        }
+        else
+        {
+            ShiftX(window.ActualWidth);
+            ShiftY(window.ActualHeight);
+        }
+
         window.Left = _baseLeft + _totalShiftX;
         window.Top = _baseTop + _totalShiftY;
     }
@@ -136,6 +184,27 @@ public class PixelShifter
         _totalShiftY = 0;
         _directionX = 1;
         _directionY = 1;
+    }
+
+    /// <summary>
+    /// Picks a new offset relative to the original position so successive shifts don't accumulate.
+    /// </summary>
+    private void RandomizeShift(Window window)
+    {
+        var bounds = Screen.FromHandle(new WindowInteropHelper(window).Handle).Bounds;
+        var dpi = VisualTreeHelper.GetDpi(window);
+        var origin = window.PointToScreen(new Point());
+
+        // Work in physical pixels until the offsets are ready to apply to the WPF window.
+        var left = origin.X - _totalShiftX * dpi.DpiScaleX;
+        var top = origin.Y - _totalShiftY * dpi.DpiScaleY;
+        var right = left + window.ActualWidth * dpi.DpiScaleX;
+        var bottom = top + window.ActualHeight * dpi.DpiScaleY;
+
+        var offsetX = GetEnhancedOffset(_random, left - bounds.Left, bounds.Right - right);
+        var offsetY = GetEnhancedOffset(_random, top - bounds.Top, bounds.Bottom - bottom);
+        _totalShiftX = offsetX / dpi.DpiScaleX;
+        _totalShiftY = offsetY / dpi.DpiScaleY;
     }
 
     /// <summary>

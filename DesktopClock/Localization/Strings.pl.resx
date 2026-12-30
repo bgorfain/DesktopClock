@@ -267,6 +267,12 @@ Najpierw wypakuj lub skopiuj ją do innego folderu, a następnie uruchom ją sta
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Utrzymuj prawą krawędź w miejscu, gdy zmienia się długość tekstu.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Rozszerzone przesuwanie pikseli</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Co pięć minut przesuwaj zegar losowo o maksymalnie 30 pikseli w poziomie i w pionie względem pierwotnego położenia.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Przesuwanie pikseli</value>
   </data>

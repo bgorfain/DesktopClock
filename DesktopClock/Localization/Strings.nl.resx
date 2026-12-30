@@ -267,6 +267,12 @@ Pak de app eerst uit of kopieer hem naar een andere map en start hem daarvandaan
   <data name="AlignRightDescription" xml:space="preserve">
     <value>De rechterrand op dezelfde plaats houden wanneer de tekstlengte verandert.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Verbeterde pixelverschuiving</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Verplaats de klok elke vijf minuten willekeurig tot 30 pixels horizontaal en verticaal vanaf de oorspronkelijke positie.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Pixelverschuiving</value>
   </data>

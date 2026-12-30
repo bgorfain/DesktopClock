@@ -267,7 +267,15 @@
                     <CheckBox Content="{local:Loc PixelShifting}"
                               IsChecked="{Binding Settings.BurnInMitigation, Mode=TwoWay}" />
                     <TextBlock Text="{local:Loc PixelShiftingDescription}"
+                               Margin="0,0,0,12"
                                Style="{StaticResource DescriptionTextBlock}" />
+
+                    <StackPanel Margin="20,0,0,0" IsEnabled="{Binding Settings.BurnInMitigation}">
+                        <CheckBox Content="{local:Loc EnhancedPixelShifting}"
+                                  IsChecked="{Binding Settings.EnhancedPixelShifting, Mode=TwoWay}" />
+                        <TextBlock Text="{local:Loc EnhancedPixelShiftingDescription}"
+                                   Style="{StaticResource DescriptionTextBlock}" />
+                    </StackPanel>
                 </StackPanel>
             </GroupBox>
 

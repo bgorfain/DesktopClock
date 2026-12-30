@@ -267,6 +267,12 @@
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Сохранять положение правого края при изменении длины текста.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Усиленный сдвиг пикселей</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Каждые пять минут случайным образом смещать часы до 30 пикселей по горизонтали и вертикали от исходного положения.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Сдвиг пикселей</value>
   </data>

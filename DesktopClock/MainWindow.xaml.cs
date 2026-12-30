@@ -280,6 +280,11 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     {
         switch (e.PropertyName)
         {
+            case nameof(Settings.Default.BurnInMitigation):
+            case nameof(Settings.Default.EnhancedPixelShifting):
+                _pixelShifter?.ClearShift(this);
+                break;
+
             case nameof(Settings.Default.TimeZone):
                 _timeZone = Settings.Default.TimeZoneInfo;
                 UpdateTimeString();
@@ -444,7 +449,10 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             if (!IsVisible || WindowState == WindowState.Minimized)
                 return;
 
-            PixelShifter?.ApplyShift(this);
+            var enhanced = Settings.Default.EnhancedPixelShifting;
+            var shifter = PixelShifter;
+            if (shifter?.IsShiftDue(second, enhanced) == true)
+                shifter.ApplyShift(this, enhanced);
         }));
     }
 

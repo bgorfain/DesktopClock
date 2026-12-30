@@ -267,6 +267,12 @@ Estraila o copiala prima in un'altra cartella, poi avviala da lì.</value>
   <data name="AlignRightDescription" xml:space="preserve">
     <value>Mantieni fisso il bordo destro quando cambia la lunghezza del testo.</value>
   </data>
+  <data name="EnhancedPixelShifting" xml:space="preserve">
+    <value>Spostamento pixel avanzato</value>
+  </data>
+  <data name="EnhancedPixelShiftingDescription" xml:space="preserve">
+    <value>Ogni cinque minuti, sposta l’orologio in modo casuale fino a 30 pixel in orizzontale e in verticale dalla posizione originale.</value>
+  </data>
   <data name="PixelShifting" xml:space="preserve">
     <value>Spostamento dei pixel</value>
   </data>
